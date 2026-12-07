@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyMoney - Keuangan Pribadi</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- HALAMAN LOGIN -->
+  <section id="authPage" class="auth-container">
+    <div class="auth-card">
+      <h1>MyMoney</h1>
+      <p>Kelola keuanganmu dengan mudah</p>
+
+      <form id="authForm">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Masukkan email" required>
+
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Minimal 6 karakter" required minlength="6">
+
+        <button type="submit" id="authButton">Login</button>
+      </form>
+
+      <p id="authMessage" role="status"></p>
+
+      <p class="switch-text">
+        Belum punya akun?
+        <button type="button" id="toggleAuth" class="link-button">
+          Daftar sekarang
+        </button>
+      </p>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <main id="appPage" class="container" hidden>
+
+    <header class="header">
+      <div>
+        <h1>MyMoney</h1>
+        <p>Dashboard Keuangan Pribadi</p>
+      </div>
+      <button id="logoutButton" class="logout-button">Logout</button>
+    </header>
+
+    <section class="welcome">
+      <h2>Halo, selamat datang!</h2>
+      <p>Kelola pemasukan dan pengeluaranmu hari ini.</p>
+    </section>
+
+    <!-- RINGKASAN SALDO -->
+    <section class="summary">
+
+      <div class="summary-card balance">
+        <p>Total Saldo</p>
+        <h2 id="balance">Rp0</h2>
+      </div>
+
+      <div class="summary-card income">
+        <p>Total Pemasukan</p>
+        <h2 id="income">Rp0</h2>
+      </div>
+
+      <div class="summary-card expense">
+        <p>Total Pengeluaran</p>
+        <h2 id="expense">Rp0</h2>
+      </div>
+
+    </section>
+
+    <!-- FORM TRANSAKSI -->
+    <section class="panel">
+      <h2 id="formTitle">Tambah Transaksi</h2>
+
+      <form id="transactionForm">
+
+        <label>Jenis Transaksi</label>
+        <select id="type" required>
+          <option value="income">Pemasukan</option>
+          <option value="expense">Pengeluaran</option>
+        </select>
+
+        <label>Keterangan</label>
+        <input type="text" id="description"
+          placeholder="Contoh: Gaji bulanan" required maxlength="120">
+
+        <label>Kategori</label>
+        <select id="category" required>
+          <option value="Gaji">Gaji</option>
+          <option value="Bisnis">Bisnis</option>
+          <option value="Makanan">Makanan</option>
+          <option value="Transportasi">Transportasi</option>
+          <option value="Belanja">Belanja</option>
+          <option value="Tagihan">Tagihan</option>
+          <option value="Hiburan">Hiburan</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+
+        <label>Jumlah (Rupiah)</label>
+        <input type="number" id="amount"
+          placeholder="Contoh: 50000" min="1" step="1" required>
+
+        <label>Tanggal</label>
+        <input type="date" id="date" required>
+
+        <div class="form-actions">
+          <button type="submit" id="saveButton">Simpan Transaksi</button>
+          <button type="button" id="cancelEdit" hidden>Batal</button>
+        </div>
+
+      </form>
+      <p id="transactionMessage" role="status"></p>
+    </section>
+
+    <!-- RIWAYAT -->
+    <section class="panel">
+      <div class="history-header">
+        <h2>Riwayat Transaksi</h2>
+        <button id="refreshButton" class="refresh-button">Refresh</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Keterangan</th>
+              <th>Kategori</th>
+              <th>Jenis</th>
+              <th>Jumlah</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="transactionList">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
